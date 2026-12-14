@@ -133,14 +133,24 @@ class DoubleLinkedList[T, U]:
         Moves node forward to maintain invariant of sort by freq value
         """
 
-        while node.prev is not None and node.prev.freq > node.freq:
-            # swap node with previous node
+        while (
+            node.prev is not None
+            and node.prev is not self.head
+            and node.prev.freq > node.freq
+        ):
+            # swap node with previous_node while keeping all neighbor pointers consistent
             previous_node = node.prev
+            before_prev = previous_node.prev
+            after_node = node.next
 
-            node.prev = previous_node.prev
-            previous_node.next = node.prev
+            if before_prev is not None:
+                before_prev.next = node
+            node.prev = before_prev
             node.next = previous_node
             previous_node.prev = node
+            previous_node.next = after_node
+            if after_node is not None:
+                after_node.prev = previous_node
 
     def remove(
         self, node: DoubleLinkedListNode[T, U]
@@ -175,10 +185,10 @@ class LFUCache[T, U]:
     >>> cache.get(2) is None
     True
     >>> cache.put(4, 4)
-    >>> cache.get(1) is None
+    >>> cache.get(3) is None
     True
-    >>> cache.get(3)
-    3
+    >>> cache.get(1)
+    1
     >>> cache.get(4)
     4
     >>> cache
