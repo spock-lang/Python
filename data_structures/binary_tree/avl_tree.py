@@ -228,13 +228,13 @@ def del_node(root: MyNode, data: Any) -> MyNode | None:
     match get_height(right_child) - get_height(left_child):
         case 2:
             assert right_child is not None
-            if get_height(right_child.get_right()) > get_height(right_child.get_left()):
+            if get_height(right_child.get_right()) >= get_height(right_child.get_left()):
                 root = left_rotation(root)
             else:
                 root = rl_rotation(root)
         case -2:
             assert left_child is not None
-            if get_height(left_child.get_left()) > get_height(left_child.get_right()):
+            if get_height(left_child.get_left()) >= get_height(left_child.get_right()):
                 root = right_rotation(root)
             else:
                 root = lr_rotation(root)
